@@ -42,7 +42,7 @@ window.Rolle = (canvas, { klein = false } = {}) => {
     blatt: `attribute float aI; varying vec3 vO; varying float vAo; varying float vTon;
     void form(out vec3 P,out vec3 No){ vec3 up,ta; float s=position.z; vec3 c=bogen(s,uF,uK,up,ta); float d=position.y;
       #ifdef BETT
-        d*=uBett; d+=(uBett-.99)*.03;
+        d*=uBett; d+=(uBett-.99)*.013;
       #else
         d-=.024*smoothstep(${(L - .62).toFixed(3)},${(L - .45).toFixed(3)},s)*smoothstep(.8,1.,uK); d+=sin(s*2.3+position.x*1.7)*sin(position.x*2.9-s)*.02*(1.-smoothstep(0.,.5,uK))*step(.001,uB);
       #endif
