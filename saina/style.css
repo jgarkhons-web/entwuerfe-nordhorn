@@ -1,0 +1,148 @@
+@font-face{font-family:CormG;src:url(assets/fonts/cormorant-garamond-400.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Work;src:url(assets/fonts/worksans-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Work;src:url(assets/fonts/worksans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--petrol:#04373b;--tief:#04292c;--hell:#fff3dd;--creme:#fff3dd;--sand:#ecd6ac;--safran:#f39a1f;--tuerkis:#0e8f8c;--kobalt:#123c98;--terra:#9a3412;--rand:clamp(20px,5vw,92px);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--petrol);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--petrol);color:var(--creme);font:400 clamp(17px,1.15vw,20px)/1.6 Work,Arial,sans-serif}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}ul{list-style:none}img,canvas{display:block;max-width:100%}
+h1,h2,h3{font:400 1em/.95 CormG,Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--safran);outline-offset:4px;box-shadow:0 0 0 4px var(--tief)}
+::selection{background:var(--safran);color:var(--tief)}
+.sprung{position:fixed;left:12px;top:-90px;z-index:99;background:var(--creme);color:var(--tief);padding:14px 20px}.sprung:focus{top:12px}
+.nur-vorlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Bühne */
+.kopf{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px var(--rand)}
+.film .kopf{color:var(--kopf,var(--hell))}
+.marke{font:400 clamp(28px,2.2vw,36px)/1 CormG,Georgia,serif;letter-spacing:-.02em;text-decoration:none;display:flex;gap:.25em;align-items:center;min-height:44px}
+.kopf nav{display:flex;gap:clamp(6px,2.2vw,38px)}.kopf nav a{display:flex;align-items:center;min-height:44px;padding:0 6px;font-weight:600;text-decoration:none}.kopf nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+.film .strecke{height:1050vh;height:1050svh}
+.film .fest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--schrift,var(--hell));background:radial-gradient(85% 85% at var(--lx,64%) 46%,var(--mitte,#0b5c5e),var(--grund,#042d31) 78%)}
+#buehne{display:none}.film #buehne{display:block;position:absolute;inset:0;width:100%;height:100%;mask-image:linear-gradient(transparent 40px,#000 118px)}
+.film .still{display:none}
+.film .moment{position:absolute;inset:0;pointer-events:none;visibility:hidden}.film .moment.an{visibility:visible}.film .moment.an :is(a,button){pointer-events:auto}
+.auftakt .kopf{opacity:0}.film .kopf{transition:opacity .7s}
+.wort{position:relative}.film .wort{position:absolute;left:var(--rand);bottom:clamp(44px,10vh,110px);max-width:50vw}
+.moment h2{font-size:clamp(56px,min(8.6vw,17vh),178px);line-height:.88}
+.moment h1{font-size:clamp(110px,min(18vw,37vh),390px);line-height:.74;letter-spacing:-.055em}
+.zeile{display:block;white-space:nowrap}.b{display:inline-block;letter-spacing:0;will-change:transform}
+.moment .satz{margin-top:clamp(16px,2.8vh,32px);max-width:25em;font-size:clamp(18px,1.45vw,24px);line-height:1.42;text-wrap:pretty}
+.moment .satz p+p,.moment .satz .wahl+p{margin-top:16px}
+.knopf{display:inline-flex;align-items:center;min-height:56px;margin-top:20px;padding:0 38px;background:var(--safran);color:#04272a;font-weight:600;text-decoration:none;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,18px 100%,0 50%)}.knopf:hover{background:#ffb649}
+.knopf:focus-visible{outline-offset:-6px;outline-color:var(--tief)}
+.status{font-size:max(16px,.86em)}.moment .status{margin-top:14px}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}
+.wahl button{min-height:48px;padding:0 24px;border:0;background:#04373b17;font-weight:600;clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,13px 100%,0 50%);transition:background .25s,color .25s}
+.wahl button:hover{background:#04373b30}.wahl [aria-pressed=true],.wahl [aria-pressed=true]:hover{background:var(--petrol);color:var(--creme)}
+.wahl button:focus-visible{outline-offset:-5px}
+.film .m3 .wort{left:50%;top:50%;bottom:auto;transform:translate(-50%,-52%);text-align:center;max-width:none;width:min(42vh,80vw)}
+.m3 h2{font-size:clamp(56px,min(11vw,17vh),190px)}.m3 .satz{margin-inline:auto;font-size:clamp(16px,2.1vh,22px)}
+.film .m7 .wort{left:0;right:0;top:clamp(74px,11vh,120px);bottom:auto;max-width:none;text-align:center}.film .m7 .zeile{display:inline-block}.film .m7 .satz{margin-inline:auto;max-width:36em}
+.film :is(.m4,.m5,.m6) .wort{bottom:auto;top:clamp(80px,12.5vh,140px)}
+.m7 .satz p{text-wrap:balance}.m2 .satz{max-width:30em}.m2 .satz p{max-width:25em}
+.m5 h2{font-size:clamp(50px,min(7vw,13.5vh),150px)}
+
+/* Ohne 3D: jeder Moment als Standbild mit derselben Schrift */
+.fest{position:relative}
+.moment{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(85% 85% at 64% 46%,var(--mm),var(--mg) 78%)}
+.film .moment{height:auto;min-height:0;background:none;overflow:visible}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.m4 .still,.m5 .still,.m6 .still,.m7 .still{object-position:50% 100%}
+.m1 .still{mask-image:linear-gradient(transparent 40px,#000 118px)}
+.m1{--mm:#0b5c5e;--mg:#042d31}.m2{--mm:#fff3dd;--mg:#e9d3aa}.m3{--mm:#fff1da;--mg:#fff1da}.m4{--mm:#2e1109;--mg:#0b0605}.m5{--mm:#863013;--mg:#3a1309}.m6{--mm:#0b6466;--mg:#032a2e}.m7{--mm:#134084;--mg:#051230}
+html:not(.film) :is(.m2,.m3){color:var(--tief)}
+html:not(.film) .wort{position:absolute;left:var(--rand);bottom:clamp(44px,10vh,110px);max-width:50vw}
+html:not(.film) .m3 .wort{left:50%;top:50%;bottom:auto;transform:translate(-50%,-52%);text-align:center;width:min(42vh,80vw);max-width:none}
+html:not(.film) :is(.m4,.m5,.m6) .wort{bottom:auto;top:clamp(80px,12.5vh,140px)}
+html:not(.film) .m7 .wort{left:0;right:0;top:clamp(74px,11vh,120px);bottom:auto;max-width:none;text-align:center}html:not(.film) .m7 .zeile{display:inline-block}html:not(.film) .m7 .satz{margin-inline:auto;max-width:36em}
+
+/* Hochformat: Bild und Schrift teilen sich oben und unten */
+@media(max-aspect-ratio:51/50){
+.moment h2,.m5 h2{font-size:min(15.4vw,9.4vh)}.moment h1{font-size:min(43vw,27vh)}
+.moment .wort{max-width:calc(100vw - 2*var(--rand))!important}.film .m1 .wort,.film .m2 .wort,html:not(.film) :is(.m1,.m2) .wort{bottom:clamp(22px,4vh,60px)}
+.moment .satz{font-size:clamp(17px,2.5vw,24px);margin-top:14px}
+.film :is(.m4,.m5,.m6,.m7) .wort,html:not(.film) :is(.m4,.m5,.m6,.m7) .wort{top:clamp(72px,10vh,130px)}
+.film .m7 .wort,html:not(.film) .m7 .wort{left:var(--rand);right:var(--rand);text-align:left}.moment.m7 .zeile{display:block!important}.moment.m7 .satz{margin-inline:0!important}
+.film .m3 .wort,html:not(.film) .m3 .wort{max-width:none!important;width:min(60vw,40vh)}.m3 h2{font-size:min(17vw,11vh)}
+.wahl{display:grid;grid-template-columns:1fr 1fr;max-width:25em}.wahl button{padding:0 10px}
+}
+@media(max-width:560px){.kopf nav a:nth-child(2){display:none}.kopf{padding-block:8px}.marke span{display:none}}
+@media(orientation:landscape) and (max-height:500px){.moment{min-height:0}.moment h2,.m5 h2{font-size:min(8vw,18vh)}.moment h1{font-size:min(17vw,40vh)}.moment .satz{font-size:16px;margin-top:10px}.moment .knopf{min-height:48px;margin-top:10px}.moment .status{margin-top:8px}.film .wort,html:not(.film) .wort{bottom:16px}.film :is(.m4,.m5,.m6,.m7) .wort,html:not(.film) :is(.m4,.m5,.m6,.m7) .wort{top:60px}.kopf{padding-block:4px}.wahl button{min-height:44px;padding:0 18px}}
+
+/* Leiste unter der Bühne */
+.leiste{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--rand) - 16px);background:var(--creme);color:var(--petrol);font-weight:600}
+.leiste a{flex:none;display:flex;align-items:center;min-height:54px;padding:0 16px;text-decoration:none;position:relative}.leiste a::after{content:"";position:absolute;left:16px;right:16px;bottom:9px;height:3px;background:currentColor;scale:0 1;transition:scale .35s}.leiste a:hover::after,.leiste a[aria-current]::after{scale:1 1}
+.leiste a:focus-visible{outline-offset:-5px;outline-color:var(--terra);box-shadow:none}
+section[id]{scroll-margin-top:54px}
+section h2{font-size:clamp(46px,6.6vw,118px)}
+.fries{width:100%;height:clamp(64px,8vw,124px)}
+
+/* Karte: links steht der Titel, rechts laufen die Gerichte; der Saina-Teller schließt über die ganze Breite */
+.karte{padding:clamp(60px,8vw,130px) var(--rand) clamp(70px,9vw,150px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(30px,6vw,110px);background:radial-gradient(60% 40% at 82% 22%,#0a5a5c,transparent),var(--petrol)}
+.karte-kopf{align-self:start}.karte-kopf p{margin-top:22px;max-width:24em}
+.gerichte{display:contents}.gerichte li{grid-column:2;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 24px;padding:clamp(18px,1.9vw,30px) 0;border-bottom:1px solid #f39a1f55}
+.gerichte li:nth-child(1){grid-row:1}.karte-kopf{grid-row:1/span 7;grid-column:1}
+.gerichte b{font:400 clamp(32px,3.5vw,60px)/1 CormG,Georgia,serif;letter-spacing:-.02em}.preis{font:400 clamp(30px,3vw,50px)/1 CormG,Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--safran);white-space:nowrap}.dazu{grid-column:1/-1;opacity:.88}
+.gerichte .gross{grid-column:1/-1;margin-top:clamp(40px,5vw,80px);padding:clamp(34px,5vw,84px) clamp(26px,6vw,110px);border:0;background:var(--safran);color:#2a1403;clip-path:polygon(clamp(22px,4vw,64px) 0,calc(100% - clamp(22px,4vw,64px)) 0,100% 50%,calc(100% - clamp(22px,4vw,64px)) 100%,clamp(22px,4vw,64px) 100%,0 50%)}
+.gross b{font-size:clamp(44px,8.4vw,150px);line-height:.86}.gross .preis{color:inherit;font-size:clamp(34px,5.4vw,96px)}.gross .dazu{opacity:1;margin-top:14px;max-width:34em}
+.allergie{grid-column:1/-1;margin-top:34px;font-weight:600}
+
+/* Stimmen der Gäste neben dem Kupfertopf */
+.stimmen{position:relative;overflow:hidden;min-height:min(58vw,100vh);display:flex;align-items:flex-start;padding:clamp(60px,8vw,120px) var(--rand);background:radial-gradient(70% 90% at 72% 50%,#0b6466,#032a2e 80%)}
+.stimmen img{position:absolute;right:0;bottom:0;width:min(84%,150vh);height:auto}
+.stimmen p{position:relative;max-width:11em;font:400 clamp(36px,4.7vw,84px)/1.02 CormG,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+
+/* Küchen: versetzt wie Fliesen in zwei Reihen */
+.kuechen{background:var(--creme);color:#33180a;padding:clamp(70px,9vw,150px) var(--rand) clamp(90px,12vw,200px)}
+.kuechen dl{margin-top:clamp(40px,5vw,80px);display:grid;grid-template-columns:repeat(12,1fr);row-gap:clamp(46px,5vw,90px)}
+.kuechen dl>div{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"m n" "m t";gap:10px clamp(18px,2.4vw,42px);align-content:center}
+.kuechen dl>div:nth-child(1){grid-column:1/8}.kuechen dl>div:nth-child(2){grid-column:6/13}.kuechen dl>div:nth-child(3){grid-column:1/7}.kuechen dl>div:nth-child(4){grid-column:7/13;margin-top:clamp(0px,7vw,120px)}
+.kuechen dt{grid-area:n;align-self:end;font:400 clamp(44px,5.6vw,100px)/.9 CormG,Georgia,serif;letter-spacing:-.03em;color:var(--terra)}.kuechen dd{grid-area:t;max-width:24em}.kuechen dd.muster{grid-area:m;perspective:900px}
+.muster canvas{width:clamp(110px,17vw,300px);aspect-ratio:1;clip-path:polygon(100% 50%,85.4% 64.7%,85.4% 85.4%,64.7% 85.4%,50% 100%,35.3% 85.4%,14.6% 85.4%,14.6% 64.7%,0 50%,14.6% 35.3%,14.6% 14.6%,35.3% 14.6%,50% 0,64.7% 14.6%,85.4% 14.6%,85.4% 35.3%)}
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.muster canvas{animation:dreh linear both;animation-timeline:view();animation-range:entry 0% cover 42%}@keyframes dreh{from{transform:rotateY(-86deg) rotate(-22deg)}}}}
+
+/* Wege: drei Platten, ungleich groß */
+.wege{display:grid;grid-template-columns:1.45fr 1fr 1fr;align-items:end;gap:clamp(12px,1.4vw,24px);padding:0 var(--rand);background:linear-gradient(var(--creme) 38%,var(--petrol) 38%)}
+.weg{--e:clamp(20px,2.4vw,42px);padding:clamp(40px,4.4vw,78px) clamp(28px,3.2vw,58px);clip-path:polygon(var(--e) 0,calc(100% - var(--e)) 0,100% var(--e),100% calc(100% - var(--e)),calc(100% - var(--e)) 100%,var(--e) 100%,0 calc(100% - var(--e)),0 var(--e))}
+.weg h3{font-size:clamp(40px,4.3vw,78px);margin-bottom:16px}.w1{background:var(--tuerkis);background:#0a6a6a;min-height:clamp(300px,30vw,520px);display:flex;flex-direction:column;justify-content:flex-end}.w1 h3{font-size:clamp(52px,7vw,128px)}.w2{background:var(--terra);min-height:clamp(230px,20vw,350px)}.w3{background:var(--safran);color:#2a1403;min-height:clamp(260px,25vw,430px)}
+
+/* Ruhetag */
+.ruhe{position:relative;overflow:hidden;margin-top:clamp(70px,9vw,150px);min-height:min(58vw,94vh);padding:clamp(60px,8vw,130px) var(--rand);background:radial-gradient(70% 90% at 72% 50%,#863013,#3a1309 80%)}
+.ruhe-text{position:relative;z-index:1;max-width:46%}.ruhe-text p{margin-top:24px;max-width:26em}.ruhe img{position:absolute;inset:auto 0 max(-9vw,-130px) 0;width:100%;height:auto}
+
+/* Fragen */
+.frg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:30px clamp(30px,6vw,110px);padding:clamp(70px,9vw,150px) var(--rand)}
+.fragen details{border-top:1px solid #f39a1f80}.fragen details:last-child{border-bottom:1px solid #f39a1f80}
+.fragen summary{cursor:pointer;list-style:none;position:relative;padding:22px 60px 22px 0;font:400 clamp(28px,2.6vw,44px)/1.08 CormG,Georgia,serif}.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"";position:absolute;right:6px;top:50%;width:26px;height:26px;margin-top:-13px;background:var(--safran);clip-path:polygon(100% 50%,85.4% 64.7%,85.4% 85.4%,64.7% 85.4%,50% 100%,35.3% 85.4%,14.6% 85.4%,14.6% 64.7%,0 50%,14.6% 35.3%,14.6% 14.6%,35.3% 14.6%,50% 0,64.7% 14.6%,85.4% 14.6%,85.4% 35.3%);transition:rotate .5s,scale .5s}.fragen [open] summary::after{rotate:135deg;scale:1.25}
+.fragen details p{padding:0 60px 26px 0;max-width:36em}
+
+/* Kontakt */
+.komm{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,110px);align-items:end;padding:clamp(70px,9vw,150px) var(--rand);background:var(--creme);color:var(--petrol)}
+.komm-text>p{margin-top:18px}.komm .ort{font:400 clamp(30px,3vw,52px)/1.1 CormG,Georgia,serif}.nummer{display:flex;width:max-content;max-width:100%;align-items:center;min-height:56px;margin-top:14px;font:400 clamp(44px,6.2vw,112px)/1 CormG,Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.03em;white-space:nowrap;text-decoration-thickness:2px}
+.tafel{--e:clamp(18px,2vw,34px);background:var(--petrol);color:var(--creme);padding:clamp(34px,3.6vw,64px) clamp(26px,3vw,54px);clip-path:polygon(var(--e) 0,calc(100% - var(--e)) 0,100% var(--e),100% calc(100% - var(--e)),calc(100% - var(--e)) 100%,var(--e) 100%,0 calc(100% - var(--e)),0 var(--e))}
+.tafel .status{font:400 clamp(26px,2.2vw,38px)/1.1 CormG,Georgia,serif;margin-bottom:16px;color:var(--safran)}
+.zeiten div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #fff3dd33}.zeiten div:last-child{border:0}.zeiten dd{text-align:right;font-variant-numeric:tabular-nums}.zeiten span{white-space:nowrap}.zeiten .heute{font-weight:700;color:var(--safran)}
+.fuss{display:flex;flex-wrap:wrap;align-items:center;gap:0 26px;padding:22px var(--rand) 90px}.fuss a,.fuss span{display:flex;align-items:center;min-height:44px}
+
+/* Hinweis und Anrufleiste */
+.hinweis{position:fixed;z-index:50;left:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;font-size:15px;line-height:1.35;background:var(--creme);color:var(--petrol);box-shadow:0 8px 30px #0004}.hinweis[hidden]{display:none}.hinweis button{flex:none;min-height:44px;padding:0 18px;border:1px solid currentColor;background:none}
+.anruf{display:none}
+@media(max-width:860px){
+.karte,.frg,.komm{grid-template-columns:minmax(0,1fr)}.karte-kopf{grid-row:auto;margin-bottom:24px}.gerichte li,.gerichte li:nth-child(1){grid-column:1;grid-row:auto}
+.gerichte .gross{grid-template-columns:1fr;margin-inline:calc(var(--rand)*-.5);padding:46px 40px}
+.stimmen{align-items:flex-start;min-height:135vw}.stimmen img{width:128%;max-width:none;right:-24%}.stimmen p{font-size:clamp(36px,10vw,64px)}
+.kuechen dl>div:nth-child(n){grid-column:1/-1;margin-top:0;grid-template-areas:"m n" "t t"}.kuechen dl>div:nth-child(even){grid-template-columns:1fr auto;grid-template-areas:"n m" "t t"}.kuechen dt{align-self:center}.kuechen dl>div:nth-child(even) dt{text-align:right}
+.muster canvas{width:clamp(110px,33vw,230px)}
+.wege{grid-template-columns:1fr;background:linear-gradient(var(--creme) 24%,var(--petrol) 24%)}.weg{min-height:0!important}.w1{min-height:270px!important}.w2{margin-right:9vw}.w3{margin-left:9vw}
+.ruhe{min-height:150vw}.ruhe-text{max-width:none}.ruhe img{inset:auto -30% 0 auto;width:135%;height:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,#000 12%)}
+}
+@media(max-width:760px){.anruf{position:fixed;z-index:40;inset:auto 0 0;display:flex;gap:1px;padding-bottom:env(safe-area-inset-bottom);background:var(--creme);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.anruf.zeig{transform:none;visibility:visible}.anruf a{flex:1;padding:16px 10px;text-align:center;font-weight:700;text-decoration:none;color:var(--petrol)}.anruf a+a{border-left:1px solid #04373b55}.hinweis{bottom:calc(72px + env(safe-area-inset-bottom))}.fuss{padding-bottom:150px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+
+/* Impressum, Datenschutz, Lizenzen */
+.blatt{background:var(--creme);color:var(--petrol)}.blatt main{max-width:calc(44em + 2*var(--rand));padding:clamp(34px,5vw,80px) var(--rand) 60px}.blatt h1{font:400 clamp(52px,9vw,150px)/.9 CormG,Georgia,serif;letter-spacing:-.035em;margin:18px 0 30px;hyphens:manual}.blatt h2{font-size:clamp(28px,2.8vw,42px);line-height:1.08;margin:36px 0 8px}.blatt p+p{margin-top:12px}.blatt p a{display:inline-block;padding:9px 0}.blatt mark{background:#ffe14d;color:#000;padding:2px 5px}.blatt .fuss{border-top:1px solid #04373b40;padding-bottom:40px}
+@media(orientation:landscape) and (max-height:500px){.moment:is(.m4,.m5,.m6,.m7) h2{font-size:min(8vw,14vh)}.moment:is(.m4,.m5,.m6) .satz{max-width:19em}.moment.m3 h2{font-size:15vh}.film .m3 .wort,html:not(.film) .m3 .wort{width:58vh}.moment.m3 .satz a{white-space:nowrap}.moment.m7 .satz{margin-top:4px}.moment.m7 .knopf{margin-top:6px}.moment.m2 .satz{max-width:27em}.moment.m2 .wahl button{padding:0 13px}}
+.satz a{white-space:nowrap}

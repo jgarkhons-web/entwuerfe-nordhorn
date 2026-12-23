@@ -8,76 +8,96 @@
 <meta name="description" content="Persische, afghanische und kurdische Küche in der Veldhauser Straße 108 in Nordhorn. Essen im Restaurant, Abholung oder Lieferung.">
 <meta name="theme-color" content="#04373b">
 <link rel="icon" href="favicon.svg">
-<style>@font-face{font-family:'CormG';src:url(fonts/cormorant-garamond-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Work';src:url(fonts/worksans-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:'Work';src:url(fonts/worksans-600.woff2) format('woff2');font-weight:600 700;font-style:normal;font-display:swap}*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}body{margin:0;overflow-x:clip}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}svg,canvas{display:block;max-width:100%}h1,h2,h3{text-wrap:balance}:focus-visible{outline:3px solid var(--fokus,currentColor);outline-offset:3px}.sprung{position:absolute;left:-999px}.sprung:focus{left:12px;top:12px;z-index:99;background:#fff;color:#000;padding:10px}.zeiten div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}.zeiten dd{text-align:right;font-variant-numeric:tabular-nums}.zeiten span{white-space:nowrap}.zeiten .heute{font-weight:700}.hinweis{position:fixed;z-index:50;left:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 24px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;font-size:14px;line-height:1.35;background:var(--h-bg);color:var(--h-fg);box-shadow:0 8px 30px #0003}.fuss a,header a{display:inline-block;padding:12px 4px;margin:-12px -4px}.film{pointer-events:none}.hinweis button{flex:none;min-height:44px;padding:0 16px;border:1px solid currentColor;background:none}.hinweis[hidden]{display:none}.leiste{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 clamp(10px,3vw,48px);background:var(--h-bg);color:var(--h-fg);font-size:16px;font-weight:600}.leiste a{flex:none;padding:14px;text-decoration:none;border-bottom:4px solid transparent}.leiste a[aria-current]{border-color:currentColor}section[id]{scroll-margin-top:54px}
-.fragen summary{cursor:pointer;padding:18px 40px 18px 0;position:relative;list-style:none}.fragen summary::-webkit-details-marker{display:none}.fragen summary::after{content:"+";position:absolute;right:6px;top:50%;translate:0 -50%;font:400 30px/1 sans-serif;transition:rotate .25s}.fragen [open] summary::after{rotate:45deg}.fragen details p{margin:0;padding:0 0 22px;max-width:62ch}
-.anruf{display:none}@media(max-width:760px){.anruf{position:fixed;z-index:40;inset:auto 0 0;display:flex;gap:1px;padding-bottom:env(safe-area-inset-bottom);background:var(--h-bg);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.anruf.zeig{transform:none;visibility:visible}.anruf a{flex:1;padding:17px 10px;text-align:center;font-weight:700;text-decoration:none;color:var(--h-fg)}.anruf a+a{border-left:1px solid color-mix(in srgb,var(--h-fg) 35%,transparent)}.hinweis{bottom:calc(76px + env(safe-area-inset-bottom))!important}.fuss{padding-bottom:160px!important}}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.rein{animation:rein linear both;animation-timeline:view();animation-range:entry 0% cover 28%}@keyframes rein{from{opacity:.15;transform:translateY(50px)}}}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}:root{--h-bg:#fff3dd;--h-fg:#04373b;--fokus:#f39a1f}body{background:#04373b;color:#fff3dd;font:18px/1.65 Work,sans-serif}
-.tafel{position:relative;height:calc(100vh - 28px);height:calc(100svh - 28px);min-height:620px;overflow:hidden;display:grid;place-items:center;text-align:center}
-.tafel canvas{position:absolute;inset:0;width:100%;height:100%}
-.tafel>div{position:relative;width:min(560px,86vw);aspect-ratio:1;display:grid;place-content:center;justify-items:center;border-radius:50%;background:none;animation:da 1s 3.1s both}
-h1{font:400 clamp(92px,17vw,210px)/.76 CormG,serif;color:#f39a1f;letter-spacing:-.05em}@keyframes da{from{opacity:0;transform:scale(.9)}}.tafel p{max-width:26ch;margin:28px 0 20px;font-size:19px}
-.knopf{display:inline-block;padding:16px 38px;background:#f39a1f;color:#04272a;font-weight:700;text-decoration:none;clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%)}.knopf:hover{background:#ffb649}
-.gang{display:grid;grid-template-columns:1fr 1fr;min-height:76vh}.gang>div{padding:clamp(56px,8vw,120px) clamp(20px,6vw,90px);display:flex;flex-direction:column;justify-content:center}
-.gang p{margin-top:20px;max-width:38ch}h2{font:400 clamp(42px,6vw,88px)/.98 CormG,serif;letter-spacing:-.03em}
-.ofen{background:#250a05;position:relative;min-height:380px;overflow:hidden}.ofen canvas{position:absolute;inset:0;width:100%;height:100%}
-.brot{background:#fff3dd;color:#3b1d08}
-.brotbild{background:#e9b765;display:grid!important;place-items:center;padding:30px!important}.brotbild svg{width:min(420px,88%)}
-.dampf{animation:dampf 4s ease-in-out infinite}.dampf:nth-of-type(2){animation-delay:-1.300s}.dampf:nth-of-type(3){animation-delay:-2.600s}@keyframes dampf{0%{opacity:0;transform:translateY(20px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-34px)}}
-.komm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(34px,7vw,110px);padding:clamp(70px,10vw,140px) clamp(20px,6vw,90px)}.komm p{margin:20px 0}
-.fuss{display:flex;flex-wrap:wrap;gap:8px 22px;padding:20px clamp(20px,6vw,90px) 90px}
-@media(max-width:800px){.gang,.komm{grid-template-columns:1fr}.gang{min-height:0}.brotbild{min-height:340px;order:-1}}.gang>div{min-width:0}.gang img{width:100%;height:100%;object-fit:cover}.karte{padding:clamp(70px,10vw,150px) clamp(20px,6vw,90px);background:radial-gradient(70% 50% at 50% 0,#0a5a5c,#04373b)}.karte>h2,.karte>p{text-align:center}.karte ul{max-width:1080px;margin:56px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(30px,6vw,90px)}.karte li{padding:24px 0;border-bottom:1px solid #f39a1f55;display:grid;grid-template-columns:1fr auto;gap:2px 20px}.karte b{font:400 32px/1.1 CormG,serif}.karte li span:nth-of-type(1){font:400 32px/1.1 CormG,serif;color:#f39a1f;font-variant-numeric:lining-nums}.karte li span+span{grid-column:1/-1;opacity:.85;font-size:16px;max-width:44ch}
-.stern{position:relative;min-height:90vh;display:grid;place-items:center;overflow:hidden;background:#250a05}.stern img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stern p{position:relative;background:#04373be6;padding:clamp(34px,6vw,80px);max-width:min(620px,88vw);text-align:center;font:400 clamp(28px,3.8vw,50px)/1.15 CormG,serif;clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% calc(100% - 34px),calc(100% - 34px) 100%,34px 100%,0 calc(100% - 34px),0 34px)}
-.kuechen{background:#fff3dd;color:#3b1d08;padding:clamp(70px,10vw,140px) clamp(20px,6vw,90px)}.kuechen dl{margin-top:50px}.kuechen dl div{display:grid;grid-template-columns:1fr 1.4fr;gap:10px 50px;padding:28px 0;border-top:2px solid #b06a22}.kuechen dt{font:400 clamp(36px,5vw,68px)/.95 CormG,serif;color:#9a3412}
-.wege{display:grid;grid-template-columns:repeat(3,1fr)}.wege>div{padding:clamp(44px,6vw,90px) clamp(20px,3vw,46px)}.wege>div:nth-child(1){background:#0a5a5c}.wege>div:nth-child(2){background:#9a3412}.wege>div:nth-child(3){background:#f39a1f;color:#2a1403}.wege h3{font:400 clamp(34px,4vw,54px)/1 CormG,serif;margin-bottom:14px}
-.frg{padding:clamp(70px,9vw,130px) clamp(20px,6vw,90px) 0;max-width:1100px;margin:0 auto}.fragen{margin-top:30px}.fragen details{border-top:1px solid #f39a1f80}.fragen summary{font:400 30px/1.2 CormG,serif}
-@media(max-width:800px){.karte ul,.wege,.kuechen dl div{grid-template-columns:1fr}.karte b,.karte li span:nth-of-type(1){font-size:27px}}@media(orientation:landscape) and (max-height:500px){.lack,.auf,.beet,.schnitt,.reiss,.tafel,.saal{min-height:0!important}main h1{font-size:min(9vw,17vh)}.auf h1{font-size:26vh}.beet h1{font-size:min(6.4vw,15vh)}.tafel>div{aspect-ratio:auto;padding:0!important;margin-top:0!important}.tafel h1{margin:0}.buehne h1{font-size:min(9vw,20vh)}.lack h1{bottom:92px}.lack .zeile{bottom:18px}.auf>div{padding-bottom:16px}.tafel p,.saal p,.reiss p,.schnitt p,.beet p{margin-top:10px;margin-bottom:10px}.beet>div{padding-top:14px}.beet h1{margin-top:8px}}</style>
+<link rel="stylesheet" href="style.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.WebGL2RenderingContext&&window.DecompressionStream)document.documentElement.classList.add('film','auftakt')</script>
 </head>
 <body><div style="position:relative;z-index:60;background:#111;color:#fff;font:13px/28px system-ui,sans-serif;text-align:center;height:28px;overflow:hidden">Entwurf von JAGA Global, keine offizielle Seite</div>
-<a class="sprung" href="#inhalt">Zum Inhalt</a>
-<main id="inhalt"><section class="tafel"><canvas class="film" aria-hidden="true"></canvas><div><h1>Saina</h1><p>Persisch, afghanisch und kurdisch essen in Nordhorn</p><a class="knopf" href="tel:+4959217816700">Tisch: 05921 7816700</a><p data-status style="margin:16px 0 0;font-size:16px"></p></div></section><nav class="leiste" aria-label="Auf dieser Seite"><a href="#karte">Karte</a><a href="#kuechen">Unsere Küchen</a><a href="#wege">Bestellen</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>
-<section class="gang"><div class="ofen"><canvas id="glut" aria-hidden="true"></canvas></div><div><h2>Vom Grill, über Glut</h2><p>Fleisch, das Zeit bekommt. Fragen Sie uns nach dem, was heute besonders gut ist.</p></div></section>
-<section class="gang"><div class="brot"><h2>Das Brot kommt frisch aus dem Ofen</h2><p>Warm auf den Tisch, zum Reißen und Teilen. So fängt ein Essen bei uns an.</p></div><div class="brotbild"><svg viewBox="0 0 400 340" role="img" aria-label="Frisches Fladenbrot"><g stroke="#fff3dd" stroke-width="7" fill="none" stroke-linecap="round"><path class="dampf" d="M130 110c-20-26 20-40 0-70"/><path class="dampf" d="M200 100c-20-26 20-40 0-70"/><path class="dampf" d="M270 110c-20-26 20-40 0-70"/></g><ellipse cx="200" cy="222" rx="178" ry="92" fill="#b06a22"/><ellipse cx="200" cy="212" rx="176" ry="88" fill="#d99343"/><ellipse cx="200" cy="208" rx="146" ry="68" fill="#eab765"/><g stroke="#a7601c" stroke-width="7" stroke-linecap="round" fill="none"><path d="M90 200q110-50 220 0M78 222q122-44 244 0M104 246q96-36 192 0"/></g><g fill="#fff3dd"><circle cx="150" cy="184" r="4"/><circle cx="214" cy="176" r="4"/><circle cx="262" cy="196" r="4"/><circle cx="180" cy="216" r="4"/><circle cx="238" cy="224" r="4"/><circle cx="130" cy="232" r="4"/><circle cx="206" cy="248" r="4"/><circle cx="286" cy="236" r="4"/></g></svg></div></section>
-<section class="karte" id="karte"><h2 class="rein">Aus unserer Karte</h2><p style="margin-top:14px">Ein Auszug, Stand 10.12.2026. Im Restaurant gilt die aktuelle Karte.</p><ul><li><b>Linsensuppe</b><span>5,00 €</span><span>Ein warmer Anfang, gut mit Brot</span></li><li><b>Döner in der Tasche</b><span>5,50 €</span><span>Irakischer Döner auf die Hand</span></li><li><b>Ghormeh Sabzi</b><span>9,99 €</span><span>Persischer Schmortopf mit vielen Kräutern</span></li><li><b>Kebab-Spieß</b><span>10,99 €</span><span>Vom Grill</span></li><li><b>Döner-Teller</b><span>11,99 €</span><span>Für den größeren Hunger</span></li><li><b>Qabuli</b><span>19,90 €</span><span>Das bekannte Reisgericht aus Afghanistan</span></li><li><b>Qhozi mit Biryani</b><span>21,90 €</span><span>Gewürzter Reis und langsam gegartes Fleisch</span></li><li><b>Saina-Teller</b><span>55,00 €</span><span>Die große Platte. Fragen Sie, für wie viele Personen sie reicht.</span></li></ul><p style="margin-top:36px">Allergien? Sagen Sie es uns bitte vor dem Bestellen.</p></section>
-<section class="stern"><img class="" src="bild/b.webp" width="1200" height="1000" loading="lazy" decoding="async" alt="Türkise und goldene Sternfliesen"><p class="rein">Gäste loben das frische Brot, das Fleisch, die Atmosphäre und das Personal.</p></section>
-<section class="kuechen" id="kuechen"><h2>Vier Küchen, ein Tisch</h2><dl><div><dt>Persisch</dt><dd>Viel Reis, viele Kräuter, wenig Schärfe. Safran und getrocknete Limetten geben den Geschmack.</dd></div><div><dt>Afghanisch</dt><dd>Lange gegarter Reis, oft mit Möhren und Rosinen. Qabuli gilt als Nationalgericht.</dd></div><div><dt>Kurdisch</dt><dd>Fleisch vom Grill, Fladenbrot und Joghurt. Man teilt gern.</dd></div><div><dt>Irakisch</dt><dd>Hier kommt der Döner auf irakische Art dazu.</dd></div></dl></section>
-<section class="wege" id="wege"><div><h3>Hier essen</h3><p>Für größere Runden rufen Sie bitte vorher an: 05921 7816700.</p></div><div><h3>Abholen</h3><p>Telefonisch bestellen, warm mitnehmen.</p></div><div><h3>Liefern lassen</h3><p>Fragen Sie am Telefon, ob wir zu Ihnen liefern und ab welchem Betrag.</p></div></section>
-<section class="gang"><div class="brot"><h2>Mittwochs ruht der Ofen</h2><p>An allen anderen Tagen sind wir ab 15 Uhr da, samstags und sonntags schon ab 12 Uhr.</p></div><div style="padding:0;background:#0b4f52"><img class="" src="bild/a.webp" width="1200" height="1000" loading="lazy" decoding="async" alt="Mosaik aus Sternen und Kreuzen"></div></section>
-<section class="frg" id="fragen"><h2>Gut zu wissen</h2><div class="fragen"><details><summary>Ist das Essen scharf?</summary><p>Persische und afghanische Gerichte sind meist mild. Sagen Sie einfach, wie Sie es mögen.</p></details><details><summary>Gibt es etwas ohne Fleisch?</summary><p>Zum Beispiel die Linsensuppe. Fragen Sie auch, was es heute sonst noch gibt.</p></details><details><summary>Muss ich reservieren?</summary><p>Am Wochenende und mit mehreren Personen ist ein Anruf sinnvoll.</p></details><details><summary>Wo sehe ich Bilder?</summary><p>Auf unserem Instagram-Profil @saina_restaurant_nordhorn.</p></details></div></section><section id="kontakt" class="komm"><div><h2>5,0 von 5 bei Google</h2><p>Aus 42 Bewertungen, Stand 22.12.2026.</p><p>Veldhauser Straße 108<br>48527 Nordhorn</p><a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Saina%20Restaurant%2C%20Veldhauser%20Stra%C3%9Fe%20108%2C%2048527%20Nordhorn">Route öffnen</a></div><dl class="zeiten"><div data-d="1"><dt>Montag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="2"><dt>Dienstag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="3"><dt>Mittwoch</dt><dd>geschlossen</dd></div><div data-d="4"><dt>Donnerstag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="5"><dt>Freitag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="6"><dt>Samstag</dt><dd><span>12:00–22:00</span></dd></div><div data-d="0"><dt>Sonntag</dt><dd><span>12:00–22:00</span></dd></div></dl></section></main>
-<footer class="fuss"><span>Saina Restaurant</span> <a href="https://www.instagram.com/saina_restaurant_nordhorn/" rel="noopener">Instagram</a> <a href="impressum.html">Impressum</a> <a href="datenschutz.html">Datenschutz</a></footer><nav class="anruf" aria-label="Schnellkontakt"><a href="tel:+4959217816700">Anrufen</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Saina%20Restaurant%2C%20Veldhauser%20Stra%C3%9Fe%20108%2C%2048527%20Nordhorn">Route</a></nav>
-<aside class="hinweis" aria-label="Hinweis zu Cookies" hidden><span>Keine Cookies, nichts von fremden Servern. <a href="datenschutz.html">Mehr dazu</a></span><button type="button">OK</button></aside>
-<script>const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
-(()=>{const Z=[[["12:00", "22:00"]], [["15:00", "22:00"]], [["15:00", "22:00"]], [], [["15:00", "22:00"]], [["15:00", "22:00"]], [["12:00", "22:00"]]],n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes(),md=(n.getMonth()+1)*100+n.getDate();
-document.querySelectorAll('.zeiten [data-d="'+d+'"]').forEach(e=>e.classList.add('heute'));
-const min=t=>{const[a,b]=t.split(':');return a*60+ +b};let s;
-if([1224,1225,1226,1231,101].includes(md))s='Feiertage: bitte kurz anrufen';
-else if(Z[d]===null)s='Heute: bitte kurz anrufen';
-else{const j=Z[d].find(z=>m>=min(z[0])&&m<min(z[1])),f=Z[d].find(z=>m<min(z[0]));
-s=j?'Jetzt geöffnet bis '+j[1]+' Uhr':f?'Heute ab '+f[0]+' Uhr geöffnet':'Gerade geschlossen'}
-document.querySelectorAll('[data-status]').forEach(e=>e.textContent=s);
-const h=document.querySelector('.hinweis');let neu=true;try{neu=!localStorage.getItem('hinweis')}catch{}
-const an=document.querySelector('.anruf'),lb=document.querySelector('.leiste');new IntersectionObserver(e=>{const r=e[e.length-1];an.classList.toggle('zeig',!r.isIntersecting);if(neu&&!r.isIntersecting)h.hidden=false}).observe(document.querySelector('main>section'));
-const sek=[...lb.querySelectorAll('a')];const io=new IntersectionObserver(e=>e.forEach(r=>{if(r.isIntersecting)sek.forEach(l=>{const t=l.hash==='#'+r.target.id;l.toggleAttribute('aria-current',t);if(t)lb.scrollTo({left:l.offsetLeft-lb.clientWidth/2+l.offsetWidth/2,behavior:ruhig?'auto':'smooth'})})}),{rootMargin:'-45% 0px -50% 0px'});sek.forEach(l=>io.observe(document.querySelector(l.hash)));
-h.querySelector('button').onclick=()=>{h.hidden=true;neu=false;try{localStorage.setItem('hinweis','1')}catch{}}})();
+<a class="sprung" href="#karte">Zum Inhalt</a>
+<main id="inhalt">
+<div class="strecke" id="strecke"><div class="fest">
+<header class="kopf"><a class="marke" href="#inhalt">Saina <span>Restaurant</span></a><nav aria-label="Schnellzugriff"><a href="#karte">Karte</a><a href="#wege">Bestellen</a><a href="#kontakt">Kontakt</a></nav></header>
+<canvas id="buehne" aria-hidden="true"></canvas>
 
-const film=(c,o)=>{const x=c.getContext('2d');let I=[],hoch=null,W,H,alt=-1,t0=null,phase=0,vor=0,sicht=true;
-const lade=()=>{const h=innerWidth<innerHeight||innerWidth<700;if(h===hoch)return;hoch=h;I=[];const n=h?o.k:96,s=!h&&matchMedia('(pointer:coarse)').matches?2:1;for(let i=0;i<n;i+=s){const b=new Image();b.decoding='async';b.onload=()=>alt=-1;b.src='film/'+(h?'k':'g')+'/'+String(i).padStart(3,'0')+'.webp';I.push(b)}};
-const mass=()=>{const r=Math.min(2,devicePixelRatio);if(W===c.clientWidth&&H===c.clientHeight)return;W=c.clientWidth;H=c.clientHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0);x.imageSmoothingQuality='high';alt=-1;lade()};
-const da=b=>b&&b.complete&&b.naturalWidth;
-// zwischen zwei Bildern weich mischen: (1-f)*A + f*B, darum wirkt der Film fluessiger als seine Bildzahl
-const mal=q=>{const L=I.length,z=o.art==='schleife'?q*L:q*(L-1);if(Math.abs(z-alt)<.04)return;let i=Math.floor(z)%L,f=z-Math.floor(z);const n=I[o.art==='schleife'?(i+1)%L:Math.min(i+1,L-1)];if(!da(I[i])||!da(n))f=0;while(i>0&&!da(I[i]))i--;if(!da(I[i]))return;alt=z;x.clearRect(0,0,W,H);x.globalAlpha=1-f;bild(I[i]);if(f>.03){x.globalCompositeOperation='lighter';x.globalAlpha=f;bild(n);x.globalCompositeOperation='source-over'}x.globalAlpha=1};
-const bild=b=>{const a=o.passt==='voll',dr=o.dreh&&hoch,w=b.naturalWidth,h=b.naturalHeight;
-if(a){x.drawImage(b,0,0,W,H);return}const[A,B]=dr?[H,W]:[W,H],s=(o.passt==='fuell'?Math.max(A/w,B/h):Math.min(A/w,B/h))*(hoch?o.gk||1:o.gg||1);x.save();x.translate(W/2,H/2);if(dr)x.rotate(-Math.PI/2);x.drawImage(b,-w*s/2,-h*s/2,w*s,h*s);x.restore()};
-new IntersectionObserver(e=>sicht=e[e.length-1].isIntersecting).observe(c);mass();addEventListener('resize',mass);
-const lauf=t=>{requestAnimationFrame(lauf);const d=Math.min(.1,(t-vor)/1000);vor=t;if(!sicht)return;if(ruhig){mal(o.art==='schleife'?0:1);return}
-if(o.art==='schleife'){phase=(phase+d*(o.tempo?o.tempo():1)/o.dauer)%1;mal(phase)}else{if(t0===null){if(!I[0].complete)return;t0=t+(o.warte||0)*1000}const q=Math.min(1,Math.max(0,(t-t0)/1000/o.dauer));mal(o.weiter?o.weiter(q):q)}};requestAnimationFrame(lauf);return{neu:()=>t0=null}};
-(()=>{const auf=c=>{const x=c.getContext('2d'),o={c,x};o.neu=()=>{const r=Math.min(2,devicePixelRatio);o.W=c.clientWidth;o.H=c.clientHeight;c.width=o.W*r;c.height=o.H*r;x.setTransform(r,0,0,r,0,0)};o.neu();return o};
-film(document.querySelector('.tafel .film'),{k:60,art:'einmal',dauer:4.4,passt:'fuell'});const G=auf(document.getElementById('glut'));
-const P=Array.from({length:120},()=>[Math.random(),Math.random(),Math.random()]);
-const glut=t=>{const{x,W,H}=G;const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#250a05');g.addColorStop(.7,'#7a1f08');g.addColorStop(1,'#ff7a1a');x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<26;i++){const px=(i+.5)/26*W,l=.5+.5*Math.sin(t*1.700+i*2.100);x.fillStyle=`rgba(255,${90+l*110|0},30,${.45+l*.5})`;x.beginPath();x.ellipse(px,H-14-(i*37%30),W/34,20+(i*17%16),i,0,7);x.fill()}
-for(const[a,b,d]of P){const y=1-((b+t*(.05+d*.09))%1);x.fillStyle=`rgba(255,${150+d*90|0},70,${y})`;x.beginPath();x.arc((a+Math.sin(t+b*20)*.012)*W,y*H,1+d*2.200,0,7);x.fill()}
-x.strokeStyle='#120402';x.lineWidth=9;for(let i=1;i<8;i++){x.beginPath();x.moveTo(0,H*.42+i*4);x.lineTo(W,H*.42+i*4);if(i==1||i==7)x.stroke()}for(let k=0;k<Math.ceil(W/92);k++){const px=30+k*92;x.fillStyle=k%3==1?'#e4572e':k%3==2?'#6fa03a':'#8c4a22';x.beginPath();x.roundRect(px,H*.42-26,66,66,18);x.fill();x.fillStyle='#0002';x.fillRect(px+18,H*.42-22,5,58);x.fillRect(px+40,H*.42-22,5,58)}};
-const alles=t=>{glut(t)};addEventListener('resize',()=>{G.neu();if(ruhig)alles(6)});
-if(ruhig)alles(6);else{let l=0,t0;requestAnimationFrame(function f(z){t0??=z;if(z-l>15){l=z;const t=(z-t0)/1000;const r=G.c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)glut(t)}requestAnimationFrame(f)})}})();</script>
+<section class="moment m1" aria-labelledby="t1"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/1-hoch.webp"><img class="still" src="assets/still/1-quer.webp" alt=""></picture>
+<div class="wort"><h1 id="t1" aria-label="Saina"><span class="zeile">Saina</span></h1>
+<div class="satz"><p>Persisch, afghanisch und kurdisch essen in Nordhorn</p><a class="knopf" href="tel:+4959217816700">Tisch: 05921 7816700</a><p class="status" data-status></p></div></div></section>
+
+<section class="moment m2" aria-labelledby="t2"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/2-hoch.webp"><img class="still" src="assets/still/2-quer.webp" alt="" loading="lazy"></picture>
+<div class="wort"><h2 id="t2" aria-label="Vier Küchen, ein Tisch"><span class="zeile">Vier Küchen,</span> <span class="zeile">ein Tisch</span></h2>
+<div class="satz"><div class="wahl" role="group" aria-label="Küche wählen und Fliesen umdrehen"><button type="button" data-kueche="0" aria-pressed="true">Persisch</button><button type="button" data-kueche="1" aria-pressed="false">Afghanisch</button><button type="button" data-kueche="2" aria-pressed="false">Kurdisch</button><button type="button" data-kueche="3" aria-pressed="false">Irakisch</button></div><p id="kuechentext" aria-live="polite">Viel Reis, viele Kräuter, wenig Schärfe. Safran und getrocknete Limetten geben den Geschmack.</p></div></div></section>
+
+<section class="moment m3" aria-labelledby="t3"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/3-hoch.webp"><img class="still" src="assets/still/3-quer.webp" alt="" loading="lazy"></picture>
+<div class="wort"><h2 id="t3" aria-label="Hier essen"><span class="zeile">Hier</span> <span class="zeile">essen</span></h2>
+<div class="satz"><p>Für größere Runden rufen Sie bitte vorher an: <a href="tel:+4959217816700">05921 7816700</a></p></div></div></section>
+
+<section class="moment m4" aria-labelledby="t4"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/4-hoch.webp"><img class="still" src="assets/still/4-quer.webp" alt="" loading="lazy"></picture>
+<div class="wort"><h2 id="t4" aria-label="Vom Grill, über Glut"><span class="zeile">Vom Grill,</span> <span class="zeile">über Glut</span></h2>
+<div class="satz"><p>Fleisch, das Zeit bekommt. Fragen Sie uns nach dem, was heute besonders gut ist.</p></div></div></section>
+
+<section class="moment m5" aria-labelledby="t5"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/5-hoch.webp"><img class="still" src="assets/still/5-quer.webp" alt="" loading="lazy"></picture>
+<div class="wort"><h2 id="t5" aria-label="Das Brot kommt frisch aus dem Ofen"><span class="zeile">Das Brot</span> <span class="zeile">kommt frisch</span> <span class="zeile">aus dem Ofen</span></h2>
+<div class="satz"><p>Warm auf den Tisch, zum Reißen und Teilen. So fängt ein Essen bei uns an.</p></div></div></section>
+
+<section class="moment m6" aria-labelledby="t6"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/6-hoch.webp"><img class="still" src="assets/still/6-quer.webp" alt="" loading="lazy"></picture>
+<div class="wort"><h2 id="t6" aria-label="Viel Reis, viele Kräuter"><span class="zeile">Viel Reis,</span> <span class="zeile">viele Kräuter</span></h2>
+<div class="satz"><p>Wenig Schärfe. Safran und getrocknete Limetten geben den Geschmack.</p></div></div></section>
+
+<section class="moment m7" aria-labelledby="t7"><picture><source media="(max-aspect-ratio: 51/50)" srcset="assets/still/7-hoch.webp"><img class="still" src="assets/still/7-quer.webp" alt="" loading="lazy"></picture>
+<div class="wort"><h2 id="t7" aria-label="Der Tisch ist gedeckt"><span class="zeile">Der Tisch</span> <span class="zeile">ist gedeckt</span></h2>
+<div class="satz"><p>Ab 15 Uhr, samstags und sonntags schon ab 12 Uhr. Mittwochs ruht der Ofen.</p><a class="knopf" href="tel:+4959217816700">Tisch: 05921 7816700</a></div></div></section>
+</div></div>
+
+<nav class="leiste" aria-label="Auf dieser Seite"><a href="#karte">Karte</a><a href="#kuechen">Unsere Küchen</a><a href="#wege">Bestellen</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>
+
+<canvas class="fries" data-fries aria-hidden="true"></canvas>
+<section class="karte" id="karte" aria-labelledby="k1">
+<div class="karte-kopf"><h2 id="k1">Aus unserer Karte</h2><p>Ein Auszug, Stand 10.12.2026. Im Restaurant gilt die aktuelle Karte.</p></div>
+<ul class="gerichte">
+<li><b>Linsensuppe</b><span class="preis">5,00 €</span><span class="dazu">Ein warmer Anfang, gut mit Brot</span></li>
+<li><b>Döner in der Tasche</b><span class="preis">5,50 €</span><span class="dazu">Irakischer Döner auf die Hand</span></li>
+<li><b>Ghormeh Sabzi</b><span class="preis">9,99 €</span><span class="dazu">Persischer Schmortopf mit vielen Kräutern</span></li>
+<li><b>Kebab-Spieß</b><span class="preis">10,99 €</span><span class="dazu">Vom Grill</span></li>
+<li><b>Döner-Teller</b><span class="preis">11,99 €</span><span class="dazu">Für den größeren Hunger</span></li>
+<li><b>Qabuli</b><span class="preis">19,90 €</span><span class="dazu">Das bekannte Reisgericht aus Afghanistan</span></li>
+<li><b>Qhozi mit Biryani</b><span class="preis">21,90 €</span><span class="dazu">Gewürzter Reis und langsam gegartes Fleisch</span></li>
+<li class="gross"><b>Saina-Teller</b><span class="preis">55,00 €</span><span class="dazu">Die große Platte. Fragen Sie, für wie viele Personen sie reicht.</span></li>
+</ul>
+<p class="allergie">Allergien? Sagen Sie es uns bitte vor dem Bestellen.</p>
+</section>
+
+<section class="stimmen"><img src="assets/still/6-quer.webp" width="1904" height="1530" loading="lazy" decoding="async" alt="Kupfertopf mit Safranreis, Möhren und Rosinen"><p>Gäste loben das frische Brot, das Fleisch, die Atmosphäre und das Personal.</p></section>
+
+<section class="kuechen" id="kuechen" aria-labelledby="k2"><h2 id="k2">Unsere Küchen</h2>
+<dl>
+<div><dt>Persisch</dt><dd>Viel Reis, viele Kräuter, wenig Schärfe. Safran und getrocknete Limetten geben den Geschmack.</dd><dd class="muster"><canvas data-muster="0" aria-hidden="true"></canvas></dd></div>
+<div><dt>Afghanisch</dt><dd>Lange gegarter Reis, oft mit Möhren und Rosinen. Qabuli gilt als Nationalgericht.</dd><dd class="muster"><canvas data-muster="1" aria-hidden="true"></canvas></dd></div>
+<div><dt>Kurdisch</dt><dd>Fleisch vom Grill, Fladenbrot und Joghurt. Man teilt gern.</dd><dd class="muster"><canvas data-muster="2" aria-hidden="true"></canvas></dd></div>
+<div><dt>Irakisch</dt><dd>Hier kommt der Döner auf irakische Art dazu.</dd><dd class="muster"><canvas data-muster="3" aria-hidden="true"></canvas></dd></div>
+</dl></section>
+
+<section class="wege" id="wege" aria-labelledby="k3"><h2 id="k3" class="nur-vorlesen">Hier essen, abholen, liefern lassen</h2>
+<div class="weg w1"><h3>Hier essen</h3><p>Für größere Runden rufen Sie bitte vorher an: <a href="tel:+4959217816700">05921 7816700</a>.</p></div>
+<div class="weg w2"><h3>Abholen</h3><p>Telefonisch bestellen, warm mitnehmen.</p></div>
+<div class="weg w3"><h3>Liefern lassen</h3><p>Fragen Sie am Telefon, ob wir zu Ihnen liefern und ab welchem Betrag.</p></div>
+</section>
+
+<section class="ruhe" aria-labelledby="k4"><div class="ruhe-text"><h2 id="k4">Mittwochs ruht der Ofen</h2><p>An allen anderen Tagen sind wir ab 15 Uhr da, samstags und sonntags schon ab 12 Uhr.</p></div><img src="assets/still/5-quer.webp" width="1904" height="1530" loading="lazy" decoding="async" alt="Fladenbrot mit Sesam auf einem Kupfertablett"></section>
+
+<section class="frg" id="fragen" aria-labelledby="k5"><h2 id="k5">Gut zu wissen</h2><div class="fragen">
+<details><summary>Ist das Essen scharf?</summary><p>Persische und afghanische Gerichte sind meist mild. Sagen Sie einfach, wie Sie es mögen.</p></details>
+<details><summary>Gibt es etwas ohne Fleisch?</summary><p>Zum Beispiel die Linsensuppe. Fragen Sie auch, was es heute sonst noch gibt.</p></details>
+<details><summary>Muss ich reservieren?</summary><p>Am Wochenende und mit mehreren Personen ist ein Anruf sinnvoll.</p></details>
+<details><summary>Wo sehe ich Bilder?</summary><p>Auf unserem Instagram-Profil <a href="https://www.instagram.com/saina_restaurant_nordhorn/" rel="noopener">@saina_restaurant_nordhorn</a>.</p></details>
+</div></section>
+
+<section class="komm" id="kontakt" aria-labelledby="k6"><div class="komm-text"><h2 id="k6">5,0 von 5 bei Google</h2><p>Aus 42 Bewertungen, Stand 22.12.2026.</p><p class="ort">Veldhauser Straße 108<br>48527 Nordhorn</p><a class="nummer" href="tel:+4959217816700">05921 7816700</a><a class="knopf" href="https://www.google.com/maps/dir/?api=1&amp;destination=Saina%20Restaurant%2C%20Veldhauser%20Stra%C3%9Fe%20108%2C%2048527%20Nordhorn">Route öffnen</a></div>
+<div class="tafel"><p class="status" data-status></p><dl class="zeiten"><div data-d="1"><dt>Montag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="2"><dt>Dienstag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="3"><dt>Mittwoch</dt><dd>geschlossen</dd></div><div data-d="4"><dt>Donnerstag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="5"><dt>Freitag</dt><dd><span>15:00–22:00</span></dd></div><div data-d="6"><dt>Samstag</dt><dd><span>12:00–22:00</span></dd></div><div data-d="0"><dt>Sonntag</dt><dd><span>12:00–22:00</span></dd></div></dl></div></section>
+</main>
+<canvas class="fries" data-fries aria-hidden="true"></canvas>
+<footer class="fuss"><span>Saina Restaurant</span><a href="https://www.instagram.com/saina_restaurant_nordhorn/" rel="noopener">Instagram</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="lizenzen.html">Lizenzen</a></footer>
+<nav class="anruf" aria-label="Schnellkontakt"><a href="tel:+4959217816700">Anrufen</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Saina%20Restaurant%2C%20Veldhauser%20Stra%C3%9Fe%20108%2C%2048527%20Nordhorn">Route</a></nav>
+<aside class="hinweis" aria-label="Hinweis zu Cookies" hidden><span>Keine Cookies, nichts von fremden Servern. <a href="datenschutz.html">Mehr dazu</a></span><button type="button">OK</button></aside>
+<script src="assets/muster.js"></script>
+<script src="seite.js"></script>
 </body>
 </html>
