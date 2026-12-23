@@ -15,13 +15,13 @@ window.Buehne = (canvas, { maxDpr = 2, schatten = true, sicht = 35 } = {}) => {
     for (const [p, g, k, f = 0xffffff] of flaechen) { const m = new T.Mesh(new T.PlaneGeometry(...g), new T.MeshBasicMaterial({ color: new T.Color(f).multiplyScalar(k), side: T.DoubleSide })); m.position.set(...p); m.lookAt(0, 0, 0); s.add(m); }
     const g = new T.PMREMGenerator(r); const t = szene.environment = g.fromScene(s, .03).texture; g.dispose(); return t;
   };
-  // Auflösung: scharf starten, bei anhaltend langsamen Bildern stufenweise senken
+  // Auflösung: scharf starten, höchstens so viele Punkte wie 4K (sonst hängt der Grafikprozess auf Ultrawide und 4K unter Last), bei anhaltend langsamen Bildern stufenweise senken
   let stufe = 1, langsam = 0, letzte = 0, rahmen = 0, sichtbar = true, w = 0, h = 0;
   const b = { r, szene, kamera, studio, zeichne: null, dauer: false, get stufe() { return stufe; } };
-  const groesse = () => { w = canvas.clientWidth; h = canvas.clientHeight; if (!w || !h) return; r.setPixelRatio(Math.min(Math.max(devicePixelRatio || 1, 1.5), maxDpr) * stufe); r.setSize(w, h, false); kamera.aspect = w / h; kamera.updateProjectionMatrix(); b.beiGroesse?.(w, h); };
+  const groesse = () => { w = canvas.clientWidth; h = canvas.clientHeight; if (!w || !h) return; r.setPixelRatio(Math.min(Math.max(devicePixelRatio || 1, 1.5), maxDpr, Math.sqrt(8.3e6 / (w * h))) * stufe); r.setSize(w, h, false); kamera.aspect = w / h; kamera.updateProjectionMatrix(); b.beiGroesse?.(w, h); };
   const bild = t => {
     rahmen = 0; if (!sichtbar || document.hidden) { letzte = 0; return; }
-    const d = t - letzte; if (letzte && d < 400) { langsam = d > 24 ? langsam + 1 : Math.max(0, langsam - 2); if (langsam > 14 && stufe > .5) { stufe = Math.max(.5, stufe - .2); langsam = 0; groesse(); } }
+    const d = t - letzte; if (letzte) { langsam = d > 24 ? langsam + 1 : Math.max(0, langsam - 2); if (langsam > 14 && stufe > .5) { stufe = Math.max(.5, stufe - .2); langsam = 0; groesse(); } }
     letzte = t; const weiter = b.zeichne?.(t); if (b.male) b.male(); else r.render(szene, kamera); canvas.classList.add('bereit');
     if (weiter || b.dauer) wecke(); else letzte = 0;
   };
