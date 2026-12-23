@@ -99,3 +99,4 @@ details{border-top:3px solid;border-image:var(--hitze) 1}summary{list-style:none
 .fuss nav{flex-wrap:wrap}@media(max-width:900px){.kontakt h2{font-size:22vw}}
 
 .kopf a{white-space:nowrap}@media(max-width:380px){.kopf{gap:10px}.marke{font-size:16px}.kopf nav,.kopf .tel{font-size:15px}}
+@media(min-aspect-ratio:11/20) and (max-aspect-ratio:4/5){.film .m3 .text p{max-width:54vw}}
