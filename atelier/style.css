@@ -1,0 +1,103 @@
+@font-face{font-family:Frau;src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:block}
+@font-face{font-family:Frau;src:url(fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Source;src:url(fonts/sourcesans3-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Source;src:url(fonts/sourcesans3-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--leinen:#e9e4d7;--hell:#f7f4ec;--blau:#1f35d6;--tinte:#1b1d2b;--gelb:#f0b93a;--g:#1f35d6;--rand:clamp(20px,4.6vw,84px);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}
+html{background:var(--leinen);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:400 clamp(18px,1.25vw,21px)/1.55 Source,Arial,sans-serif;color:var(--tinte);background:var(--leinen);overflow-x:clip}
+ul,ol,dl,dd{padding:0;list-style:none}img,svg,canvas{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,dt,.nummer{font-family:Frau,Georgia,serif;font-style:italic;font-weight:300;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid var(--blau);outline-offset:4px;box-shadow:0 0 0 4px var(--hell)}::selection{background:var(--blau);color:#fff}
+.skip{position:fixed;left:12px;top:-90px;z-index:99;background:var(--tinte);color:var(--hell);padding:12px 18px}.skip:focus{top:12px}
+
+/* Kopf */
+.kopf{position:absolute;inset:0 0 auto;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px var(--rand)}
+.marke{font:italic 400 clamp(20px,1.7vw,27px)/1.1 Frau,serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.kopf nav{display:flex;gap:clamp(14px,2.4vw,40px)}.kopf nav a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}.kopf nav a:hover{text-decoration:underline 3px}
+
+/* Bühne */
+.film .strecke{height:1050vh;height:1050svh}
+.film .fest{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--tinte);background:radial-gradient(85% 90% at 66% 44%,var(--mitte,#f7f4ec),var(--grund,#e9e4d7) 78%)}.film .fest.dunkel{color:#fff}
+#buehne{display:none}.film #buehne{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.film .vorn #buehne{z-index:4}
+.film .still{display:none}
+/* Schärfentiefe im Nahbild: oben und unten weich wie bei einem Makroobjektiv */
+.unschaerfe,.schleier{display:none}.film .nahbild .unschaerfe{display:block;position:absolute;inset:0;opacity:var(--nah,0)}
+.unschaerfe::before,.unschaerfe::after{content:"";position:absolute;left:0;right:0}.unschaerfe::before{top:0;height:56%;backdrop-filter:blur(7px);mask-image:linear-gradient(#000 58%,transparent)}.unschaerfe::after{bottom:0;height:13%;backdrop-filter:blur(6px);mask-image:linear-gradient(transparent,#000 70%)}
+.film .moment{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden}.film .moment.an{visibility:visible}.film .moment.an :is(a,button){pointer-events:auto}
+.film .wort{position:absolute;left:var(--rand);bottom:clamp(54px,12vh,130px);max-width:min(50vw,900px)}.film .oben .wort{bottom:auto;top:clamp(88px,13vh,150px)}.film .mittig .wort{bottom:auto;top:clamp(88px,22vh,250px)}
+/* oben läuft die Szene in die Raumfarbe aus, damit die Navigation immer ruhig steht */
+.film .fest::after{content:"";position:absolute;inset:0 0 auto;height:104px;z-index:5;pointer-events:none;background:linear-gradient(var(--grund) 34%,transparent)}
+.moment h1,.moment h2{font-size:clamp(52px,min(7.5vw,15vh),156px);line-height:1}.moment h1{font-size:clamp(52px,min(7vw,14.4vh),150px)}.moment h1 em{color:var(--g)}
+.zeile{display:block;white-space:nowrap}.zeile>span{position:relative;display:inline-block;padding:.02em .08em .1em 0}.zeile i{display:inline-block;font-style:inherit}
+/* Schrift wird erst geheftet (Umriss), dann gefüllt; beim Gehen wird die Naht von links aufgetrennt */
+.film .zeile i{clip-path:inset(-.2em calc(100% - var(--p,0)*106%) -.3em calc(var(--w,0)*104% - 4%))}
+.film .moment:not(.m1) .zeile>span::before{content:attr(data-w);position:absolute;left:0;top:.02em;color:transparent;-webkit-text-stroke:1.5px currentColor;-webkit-text-stroke-color:var(--hefte,var(--g));clip-path:inset(-.2em calc(100% - min(1,var(--p,0)*1.5)*106%) -.3em calc(var(--p,0)*104% - 6%))}.dunkel{--hefte:#fff}
+.moment .satz{margin-top:clamp(14px,2.2vh,26px);max-width:19em;font-size:clamp(18px,1.45vw,24px);line-height:1.42;text-wrap:pretty}.satz p+p{margin-top:10px}
+.status{font-weight:600}
+.knopf{display:inline-flex;align-items:center;min-height:52px;padding:0 4px 2px;font-weight:600;font-size:1.12em;text-decoration:none;color:inherit;background:repeating-linear-gradient(90deg,var(--faden,var(--g)) 0 13px,transparent 13px 20px) 0 100%/40px 4px repeat-x}.knopf:hover{animation:stich .7s linear infinite}@keyframes stich{to{background-position:40px 100%}}
+
+/* Garnwahl */
+.rollen{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 14px}.rollen button{position:relative;width:56px;height:74px;border:0;padding:0;border-radius:6px;background:linear-gradient(90deg,#0004,transparent 22% 70%,#0005),linear-gradient(#e2b98c 0 10px,#0000 10px calc(100% - 10px),#cf9f6c calc(100% - 10px)),repeating-linear-gradient(174deg,#0003 0 1.5px,#fff2 1.5px 3px,transparent 3px 5px),linear-gradient(90deg,#0000 5px,var(--c) 5px calc(100% - 5px),#0000 calc(100% - 5px));transition:translate .25s}.rollen button:hover{translate:0 -4px}.rollen [aria-pressed=true]{translate:0 -8px}.rollen [aria-pressed=true]::after{content:"";position:absolute;left:4px;right:4px;bottom:-12px;height:4px;border-radius:2px;background:var(--tinte)}
+.probe{height:34px;width:100%;max-width:420px;overflow:visible}.film .probe{display:none}.probe path{fill:none;stroke:var(--g);stroke-width:5;stroke-linecap:round;stroke-dasharray:16 11}.garntext{font-weight:600;min-height:1.5em;margin-top:16px}
+
+/* Ohne Film: Standbilder im normalen Fluss */
+html:not(.film) .kopf{position:static}html:not(.film) .moment{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:4vw;min-height:88vh;padding:4vh var(--rand);overflow:hidden;background:radial-gradient(80% 90% at 70% 45%,var(--mitte),var(--grund) 80%);--mitte:#f7f4ec;--grund:#e9e4d7}
+html:not(.film) .moment picture{order:2}.still{display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+html:not(.film) .m3{--mitte:#3a54f6;--grund:#1b2fcc;color:#fff}html:not(.film) .m4{--mitte:#dde3fa;--grund:#bec8f0}html:not(.film) .m6{--mitte:#262a48;--grund:#111321;color:#fff}html:not(.film) .moment :is(h1,h2){font-size:clamp(46px,6vw,110px)}
+
+/* Leiste */
+.leiste{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:0 calc(var(--rand) - 14px);background:var(--tinte);color:var(--hell);font-weight:600;font-size:17px}.leiste a{flex:none;padding:15px 14px 13px;text-decoration:none;background:repeating-linear-gradient(90deg,#fff 0 9px,transparent 9px 14px) 0 calc(100% - 7px)/0 3px no-repeat;transition:background-size .3s}.leiste a[aria-current]{background-size:100% 3px}.leiste a:focus-visible{outline-color:#fff;outline-offset:-5px;box-shadow:none}
+
+main>section{padding:clamp(76px,10.5vw,170px) var(--rand)}main>section>h2,.wert h2,.tuer h2{font-size:clamp(42px,6.4vw,122px)}
+
+/* Schnittteile */
+.zimmer{background:var(--hell);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(30px,4vw,70px) 24px;overflow:clip}.zimmer h2{grid-column:1/8}.zimmer article{display:flex;flex-direction:column;gap:18px}.a1{grid-column:1/5;margin-top:4vw}.a2{grid-column:5/9;margin-top:13vw}.a3{grid-column:9/13;margin-top:-9vw}
+.schnitt{width:100%;height:auto;max-height:560px;overflow:visible;fill:none;stroke:var(--tinte);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.a1 .schnitt{rotate:-5deg}.a2 .schnitt{rotate:3deg}.a3 .schnitt{rotate:-2deg}.schnitt .kante{fill:#efe6cf;filter:drop-shadow(0 14px 16px #3b2f1a2e)}.schnitt .naht{stroke:var(--g);stroke-width:4;stroke-dasharray:11 7;transition:stroke .4s}.schnitt .mass{opacity:.62;stroke-width:1.3}
+.zimmer h3{font-size:clamp(34px,3.4vw,62px);margin-bottom:8px}.zimmer p{max-width:24em}
+
+/* Messen: ein ausgerolltes Maßband */
+.messen{padding-left:0!important;padding-right:0!important}.messen h2{padding:0 var(--rand);max-width:17ch;box-sizing:content-box}
+.messen ol{counter-reset:m;margin-top:clamp(44px,6vw,96px);display:grid;grid-template-columns:5fr 7fr 6fr 6fr;padding:0 var(--rand) 0;background:repeating-linear-gradient(90deg,var(--tinte) 0 2px,transparent 2px 1.2vw) 0 0/100% 16px no-repeat,repeating-linear-gradient(90deg,var(--tinte) 0 2px,transparent 2px 6vw) 0 0/100% 32px no-repeat,repeating-linear-gradient(90deg,var(--tinte) 0 2px,transparent 2px 1.2vw) 0 clamp(134px,13vw,214px)/100% 16px no-repeat,linear-gradient(var(--gelb),var(--gelb)) 0 0/100% clamp(150px,14vw,230px) no-repeat}
+.messen li{counter-increment:m;padding-right:30px}.messen li::before{content:counter(m);display:flex;align-items:center;height:clamp(150px,14vw,230px);font:italic 500 clamp(76px,8.4vw,146px)/1 Frau,serif;letter-spacing:-.04em}.messen li p{margin-top:26px;max-width:19em;font-size:1.08em}
+
+/* Stichproben */
+.abc{background:var(--leinen);border-top:0}.abc dl{margin-top:clamp(36px,5vw,80px)}.abc dl div{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);align-items:center;gap:6px 4vw;padding:clamp(10px,1.1vw,18px) 0;border-top:1px solid #1b1d2b47}.abc dl div:nth-child(3n+2){padding-left:9vw}.abc dl div:nth-child(3n){padding-left:4vw}
+.abc dt{font-size:clamp(38px,5vw,92px);padding-bottom:.08em}.abc dd{display:flex;align-items:center;gap:3vw}.abc dd span{max-width:22em}.stich{flex:none;width:clamp(130px,15vw,250px);height:auto;fill:none;stroke:var(--g);stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s;filter:drop-shadow(0 2px 1.5px #0003)}.stich .heft{stroke-dasharray:15 11}.stich circle{fill:var(--hell);stroke:#1b1d2b55;stroke-width:1.5}.abc .rest{margin-top:44px;font-size:1.2em;font-weight:600}
+
+.wert{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:clamp(30px,5vw,90px);padding:0!important;background:#bec8f0}.wert img{width:100%;height:100%;object-fit:cover;min-height:62vh}.wert div{padding:clamp(40px,5vw,90px) var(--rand) clamp(50px,6vw,90px) 0}.wert h2{font-size:clamp(40px,4.7vw,90px)}.wert p{margin-top:24px;max-width:27em}
+
+.frg{background:var(--hell);display:grid;grid-template-columns:1fr 1.5fr;gap:30px 6vw;align-items:start}.fragen details{border-bottom:0;background:repeating-linear-gradient(90deg,var(--g) 0 14px,transparent 14px 22px) 0 100%/100% 3px no-repeat}.fragen summary{cursor:pointer;list-style:none;position:relative;padding:22px 54px 24px 0;font:italic 400 clamp(25px,2.3vw,42px)/1.15 Frau,serif;letter-spacing:-.015em}.fragen summary::-webkit-details-marker{display:none}.fragen summary::after{content:"";position:absolute;right:8px;top:50%;width:26px;height:26px;translate:0 -50%;background:linear-gradient(currentColor,currentColor) 50%/100% 3px no-repeat,linear-gradient(currentColor,currentColor) 50%/3px 100% no-repeat;transition:rotate .25s}.fragen [open] summary::after{rotate:45deg}.fragen p{padding:0 40px 28px 0;max-width:38em}
+
+.tuer{background:var(--blau);color:#fff;display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,110px);--faden:#fff;position:relative}.tuer::before{content:"";position:absolute;inset:18px;border:3px dashed #ffffff8c;border-radius:4px;pointer-events:none}.tuer h2{font-size:clamp(44px,6.6vw,126px)}.tuer p{margin-top:18px}.nummer{display:inline-flex;align-items:center;min-height:52px;font-size:clamp(38px,4.6vw,86px);text-decoration-thickness:2px}.sterne{margin-top:38px!important}.sterne b{font-weight:600}.gross{font:italic 300 clamp(28px,2.7vw,48px)/1.1 Frau,serif;letter-spacing:-.02em;margin:0 0 20px!important}.tuer :focus-visible{outline-color:#fff;box-shadow:none}
+.zeiten div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid #ffffff66}.zeiten dt{font:inherit;letter-spacing:0;line-height:inherit}.zeiten dd{text-align:right;font-variant-numeric:tabular-nums}.zeiten span{white-space:nowrap}.zeiten .heute{font-weight:700;border-top:3px solid #fff}
+.fuss{background:var(--tinte);color:var(--hell);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 40px;padding:34px var(--rand) 44px}.fuss nav{display:flex;flex-wrap:wrap;gap:0 26px}.fuss a{display:inline-flex;align-items:center;min-height:44px}
+.hinweis{position:fixed;z-index:50;left:14px;bottom:max(14px,env(safe-area-inset-bottom));max-width:calc(100vw - 28px);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 16px;font-size:15px;line-height:1.35;background:var(--tinte);color:var(--hell);box-shadow:0 8px 30px #0004}.hinweis[hidden]{display:none}.hinweis button{flex:none;min-height:44px;min-width:56px;border:1px solid currentColor;background:none}.hinweis a{display:inline-block;padding:10px 0}
+.anruf{display:none}
+
+/* Rechtstexte */
+.text{background:var(--hell);padding:32px var(--rand) 90px}.text main{max-width:43em;overflow-wrap:anywhere}.text h1{font-size:clamp(46px,7vw,100px);margin:36px 0}.text h2{font-size:30px;margin:36px 0 8px}.text p+p{margin-top:10px}.text mark{background:#ffe27a;color:#222;padding:0 4px}.text>p a,.text main>a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Hochformat: Szene oben, Schrift unten */
+@media(max-aspect-ratio:21/20){
+  .film .fest{background:radial-gradient(120% 52% at 50% 34%,var(--mitte,#f7f4ec),var(--grund,#e9e4d7) 92%)}
+  .film .wort,.film .oben .wort,.film .mittig .wort{left:var(--rand);right:var(--rand);top:62%;bottom:auto;max-width:none}.film .m1 .wort{top:55%}.film .m7 .wort{top:57%}
+  .film .schleier{display:block;position:absolute;inset:52% 0 0;z-index:2;background:linear-gradient(transparent,var(--grund) 26%)}
+  .moment h1{font-size:min(14.2vw,8svh)}.moment h2{font-size:min(14vw,7.6svh)}.moment .satz{margin-top:10px;font-size:clamp(17px,4.5vw,26px)}
+  .rollen{margin:14px 0 8px;gap:10px}.rollen button{height:62px;width:54px}.garntext{margin-top:14px}
+  html:not(.film) .moment{grid-template-columns:1fr;min-height:0;padding:30px var(--rand) 60px}html:not(.film) .moment picture{order:0}html:not(.film) .still{max-height:70vh;object-fit:cover;object-position:50% 20%}
+  .wert,.tuer,.frg{grid-template-columns:1fr}.wert div{padding:0 var(--rand) 70px}.wert img{min-height:0}
+}
+@media(max-width:760px){
+  .unschaerfe::before{height:36%}.tuer::before{inset:8px}
+  .kopf nav a:nth-child(2){display:none}.marke{max-width:6.2em}
+  .leiste{justify-content:space-between;gap:0;padding:0 8px;font-size:16px}.leiste a{padding-inline:6px}.leiste a:nth-child(2){display:none}
+  .zimmer{display:block}.zimmer article{margin:46px 0 0}.schnitt{max-height:340px}.a2{align-items:flex-end;text-align:right}
+  .messen ol{display:block;margin-top:40px;padding:0 var(--rand) 0 0;background:repeating-linear-gradient(var(--tinte) 0 2px,transparent 2px 12px) 0 0/14px 100% no-repeat,repeating-linear-gradient(var(--tinte) 0 2px,transparent 2px 60px) 0 0/26px 100% no-repeat,linear-gradient(90deg,var(--gelb),var(--gelb)) 0 0/108px 100% no-repeat}.messen li{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:20px;padding:22px 0}.messen li::before{height:auto;font-size:74px;justify-content:center;padding-left:18px}.messen li p{margin:0}
+  .abc dl div,.abc dl div:nth-child(n){grid-template-columns:1fr;padding:16px 0}.abc dd{gap:18px;justify-content:space-between;flex-direction:row-reverse}.stich{width:118px}
+  .hinweis{bottom:calc(74px + env(safe-area-inset-bottom))}.fuss{padding-bottom:150px}
+  .anruf{position:fixed;z-index:40;inset:auto 0 0;display:flex;padding-bottom:env(safe-area-inset-bottom);background:var(--tinte);color:var(--hell);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}.anruf.zeig{transform:none;visibility:visible}.anruf a{flex:1;display:flex;justify-content:center;align-items:center;min-height:58px;font-weight:700;text-decoration:none}.anruf a+a{border-left:1px solid #ffffff55}
+}
+/* Handy quer */
+@media(orientation:landscape) and (max-height:500px){.kopf{padding-top:4px}.moment h1,.moment h2{font-size:min(7vw,17vh)}.film .wort{bottom:22px;max-width:47vw}.film .oben .wort{top:58px}.moment .satz{font-size:16px;margin-top:8px;line-height:1.3}.satz p+p{margin-top:2px}.rollen{margin:8px 0 6px}.rollen button{height:48px;width:46px}.garntext{margin-top:12px}.knopf{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
