@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alle Fahrzeuge – DA Das Autohaus Nordhorn</title>
+<meta name="description" content="Aktueller Gebrauchtwagen-Bestand von DA Das Autohaus in Nordhorn: Mercedes-Benz und weitere Marken, vom Kfz-Meister geprüft.">
+<meta name="theme-color" content="#121416">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><style>.nav{top:var(--entwurf,28px)}</style><script>addEventListener("scroll",()=>document.documentElement.style.setProperty("--entwurf",Math.max(0,28-scrollY)+"px"),{passive:true})</script><div style="position:relative;z-index:60;background:#111;color:#fff;font:13px/28px system-ui,sans-serif;text-align:center;height:28px;overflow:hidden">Entwurf von JAGA Global, keine offizielle Seite</div>
+
+<header class="nav is-solid">
+  <a class="nav__logo" href="index.html" aria-label="DA Das Autohaus, zur Startseite"><b>DA</b><span>Das Autohaus</span></a>
+  <nav class="nav__links" aria-label="Hauptmenü">
+    <a href="fahrzeuge.html" aria-current="page">Fahrzeuge</a>
+    <a href="index.html#ankauf">Ankauf</a>
+    <a href="index.html#werkstatt">Werkstatt</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn btn--small" href="tel:+4959218502907"><span>05921 8502907</span></a>
+</header>
+
+<main class="list">
+  <p class="eyebrow">Aktueller Bestand</p>
+  <h1>Alle Fahrzeuge</h1>
+  <p class="list__stand" id="stand"></p>
+
+  <form class="filter" aria-label="Fahrzeuge filtern" onsubmit="return false">
+    <label>Marke<select id="f-marke"><option value="">Alle Marken</option></select></label>
+    <label>Getriebe<select id="f-getriebe"><option value="">Alle</option></select></label>
+    <label>Kraftstoff<select id="f-kraft"><option value="">Alle</option></select></label>
+    <label>Preis bis<select id="f-preis"><option value="">Egal</option><option value="10000">10000</option><option value="20000">20000</option><option value="30000">30000</option><option value="40000">40000</option></select></label>
+    <label>Sortieren<select id="f-sort">
+      <option value="preis-auf">Preis aufsteigend</option><option value="preis-ab">Preis absteigend</option>
+      <option value="km-auf">Kilometer aufsteigend</option><option value="ez-ab">Neueste zuerst</option>
+    </select></label>
+  </form>
+
+  <p class="list__count" id="count" aria-live="polite"></p>
+  <ul class="list__grid" id="grid"></ul>
+  <p class="list__empty" id="empty" hidden>Kein Fahrzeug passt zu diesen Filtern. Rufen Sie uns an, oft kommen neue Autos dazu: <a href="tel:+4959218502907">05921 8502907</a></p>
+</main>
+
+<footer class="footer">
+  <div class="footer__row">
+    <p>© <span data-year>2026</span> DA Das Autohaus GmbH · Otto-Hahn-Straße 22 · 48529 Nordhorn</p>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+4959218502907">Jetzt anrufen</a>
+
+<script src="autos.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const num = (v) => Number(String(v).replace(/\D/g, '')) || 0;
+const words = (t) => { const w = t.split(' '); let c = w.findIndex((x, i) => i > 0 && /^[A-ZÄÖÜ&!+-]{2,}$/.test(x) && !['LT', 'GLC', 'GLE', 'GLA', 'GLB', 'CLA', 'CDI'].includes(x)); return c < 0 ? t : w.slice(0, c).join(' '); };
+
+const cars = AUTOS.map((c, i) => {
+  const d = Object.fromEntries(c.daten);
+  return { nr: i + 1, c, d, modell: words(c.titel), preis: num(c.preis.split(',')[0]), km: num(d.Kilometerstand), ez: d.Erstzulassung || '', kw: num(d.Leistung) };
+});
+const fill = (sel, key) => [...new Set(cars.map(key).filter(Boolean))].sort().forEach((v) => sel.add(new Option(v, v)));
+fill($('f-marke'), (x) => x.c.marke);
+fill($('f-getriebe'), (x) => x.d.Getriebe);
+fill($('f-kraft'), (x) => x.d.Treibstoffart);
+[...$('f-preis').options].slice(1).forEach((o) => (o.textContent = Number(o.value).toLocaleString('de-DE') + ' €'));
+
+function render() {
+  const m = $('f-marke').value, g = $('f-getriebe').value, k = $('f-kraft').value, p = Number($('f-preis').value) || Infinity, s = $('f-sort').value;
+  const list = cars.filter((x) => (!m || x.c.marke === m) && (!g || x.d.Getriebe === g) && (!k || x.d.Treibstoffart === k) && x.preis <= p);
+  const by = { 'preis-auf': (a, b) => a.preis - b.preis, 'preis-ab': (a, b) => b.preis - a.preis, 'km-auf': (a, b) => a.km - b.km, 'ez-ab': (a, b) => b.ez.localeCompare(a.ez) }[s];
+  list.sort(by);
+  $('grid').innerHTML = list.map((x) => `
+    <li class="car">
+      <a class="car__link" href="fahrzeug.html?nr=${x.nr}">
+        <div class="car__img"><img src="${x.c.bilder[0]}" alt="${x.c.marke} ${x.modell}" loading="lazy" width="640" height="480"></div>
+        <p class="car__brand">${x.c.marke}</p>
+        <h2 class="car__model">${x.modell}</h2>
+        <p class="car__extras">${[x.ez.split('-').reverse().join('/'), x.km.toLocaleString('de-DE') + ' km', Math.round(x.kw * 1.35962) + ' PS', x.d.Treibstoffart, x.d.Getriebe].filter(Boolean).join(' · ')}</p>
+        <p class="car__price">${x.c.preis} <small>${/19/.test(x.c.mwst) ? 'inkl. 19 % MwSt.' : 'MwSt. nicht ausweisbar'}</small></p>
+      </a>
+    </li>`).join('');
+  $('count').textContent = `${list.length} von ${cars.length} Fahrzeugen`;
+  $('empty').hidden = list.length > 0;
+}
+document.querySelectorAll('.filter select').forEach((s) => s.addEventListener('change', render));
+render();
+$('stand').textContent = window.AUTOS_STAND ? `Stand: ${window.AUTOS_STAND}` : '';
+document.querySelector('[data-year]').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

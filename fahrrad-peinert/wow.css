@@ -1,0 +1,21 @@
+/* Upgrade: Blaupausen-Linsen-Shader, Ketten-Intro, Fadenkreuz-Cursor, Decode-Titel */
+.hero{position:relative}
+.hero .shader{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(.shader){position:relative;z-index:1}
+.intro{position:fixed;inset:0;z-index:100;pointer-events:none;font:13px Mono,monospace;letter-spacing:.08em}
+.intro .h{position:absolute;left:0;right:0;height:50.5%;background:var(--tinte);color:var(--papier);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
+.intro .o{top:0;animation:auf1 .8s 1.7s cubic-bezier(.7,0,.2,1) forwards}
+.intro .u{bottom:0;align-items:flex-start;padding:14px 0 0;animation:auf2 .8s 1.7s cubic-bezier(.7,0,.2,1) forwards}
+.intro .kette{position:absolute;left:0;right:0;top:calc(50% - 9px);height:18px;z-index:2;
+  background:radial-gradient(circle at 9px 9px,var(--papier) 0 3px,transparent 3.5px) 0 0/30px 18px,repeating-linear-gradient(90deg,var(--signal) 0 22px,transparent 22px 30px);
+  border-radius:9px;transform-origin:left;transform:scaleX(0);animation:kette 1.5s cubic-bezier(.6,0,.2,1) forwards,laufen .4s linear infinite;-webkit-mask:linear-gradient(#000,#000)}
+@keyframes kette{to{transform:scaleX(1)}}@keyframes laufen{to{background-position:30px 0,30px 0}}
+@keyframes auf1{to{transform:translateY(-100%)}}@keyframes auf2{to{transform:translateY(100%)}}
+.intro .kette{animation:kette 1.5s cubic-bezier(.6,0,.2,1) forwards,laufen .4s linear infinite,weg .2s 1.65s forwards}@keyframes weg{to{opacity:0}}
+.fk-x,.fk-y{position:fixed;pointer-events:none;z-index:90;background:var(--signal);opacity:.55}
+.fk-x{left:0;right:0;height:1px;top:0}.fk-y{top:0;bottom:0;width:1px;left:0}
+.fk-label{position:fixed;left:0;top:0;z-index:91;pointer-events:none;font:11px Mono,monospace;background:var(--tinte);color:var(--papier);padding:3px 6px;transform:translate(12px,12px)}
+@media (hover:none){.fk-x,.fk-y,.fk-label{display:none}}
+
+/* Cursor erst nach der ersten Mausbewegung zeigen */
+html:not(.maus) :is(.cursor,.blatt-cursor,.fk-x,.fk-y,.fk-label,.laterne,.massband){opacity:0}

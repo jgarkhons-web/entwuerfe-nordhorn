@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fahrzeug – DA Das Autohaus Nordhorn</title>
+<meta name="theme-color" content="#121416">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><style>.nav{top:var(--entwurf,28px)}</style><script>addEventListener("scroll",()=>document.documentElement.style.setProperty("--entwurf",Math.max(0,28-scrollY)+"px"),{passive:true})</script><div style="position:relative;z-index:60;background:#111;color:#fff;font:13px/28px system-ui,sans-serif;text-align:center;height:28px;overflow:hidden">Entwurf von JAGA Global, keine offizielle Seite</div>
+
+<header class="nav is-solid">
+  <a class="nav__logo" href="index.html" aria-label="DA Das Autohaus, zur Startseite"><b>DA</b><span>Das Autohaus</span></a>
+  <nav class="nav__links" aria-label="Hauptmenü">
+    <a href="fahrzeuge.html">Fahrzeuge</a>
+    <a href="index.html#werkstatt">Werkstatt</a>
+    <a href="index.html#kontakt">Kontakt</a>
+  </nav>
+  <a class="btn btn--small" href="tel:+4959218502907"><span>05921 8502907</span></a>
+</header>
+
+<main class="vd" id="fahrzeug">
+  <a class="vd__back" href="fahrzeuge.html">← Alle Fahrzeuge</a>
+  <div class="vd__top">
+    <div>
+      <div class="vd__main"><img id="bild" alt=""></div>
+      <div class="vd__thumbs" id="thumbs"></div>
+    </div>
+    <aside class="vd__side">
+      <p class="vd__brand" id="marke"></p>
+      <h1 id="modell"></h1>
+      <p class="vd__sub" id="zusatz"></p>
+      <p class="vd__price" id="preis"></p>
+      <p class="vd__vat" id="mwst"></p>
+      <ul class="vd__facts" id="facts"></ul>
+      <div class="vd__btns">
+        <a class="btn" href="tel:+4959218502907"><span>Anrufen: 05921 8502907</span></a>
+        <a class="btn btn--ghost" id="wa" rel="noopener"><span>Per WhatsApp anfragen</span></a>
+        <a class="btn btn--ghost" href="index.html#kontakt"><span>Probefahrt vereinbaren</span></a>
+      </div>
+    </aside>
+  </div>
+
+  <section class="vd__sec" aria-labelledby="td-h">
+    <h2 id="td-h">Technische Daten</h2>
+    <dl class="vd__data" id="daten"></dl>
+  </section>
+  <section class="vd__sec" aria-labelledby="au-h">
+    <h2 id="au-h">Ausstattung</h2>
+    <ul class="vd__equip" id="ausstattung"></ul>
+  </section>
+  <section class="vd__sec" aria-labelledby="be-h">
+    <h2 id="be-h">Beschreibung</h2>
+    <p class="vd__desc" id="beschreibung"></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__row">
+    <p>© <span data-year>2026</span> DA Das Autohaus GmbH · Otto-Hahn-Straße 22 · 48529 Nordhorn</p>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+4959218502907">Jetzt anrufen</a>
+
+<script src="autos.js"></script>
+<script>
+const nr = Math.max(1, Math.min(AUTOS.length, parseInt(new URLSearchParams(location.search).get('nr')) || 1));
+const car = AUTOS[nr - 1];
+const data = Object.fromEntries(car.daten);
+const $ = (id) => document.getElementById(id);
+const km = (v) => Number(v.replace(/\D/g, '')).toLocaleString('de-DE') + ' km';
+const ez = (v) => v.split('-').reverse().join('/');
+const ps = (v) => { const kw = parseInt(v); return `${Math.round(kw * 1.35962)} PS (${kw} kW)`; };
+const show = { Kilometerstand: km, Erstzulassung: ez, Leistung: ps, 'TÜV': ez };
+const nice = (k, v) => (show[k] ? show[k](v) : v);
+
+// the title from mobile.de mixes the model with option codes ("A 250 Lim AMG PANO"): split them apart
+const words = car.titel.split(' ');
+let cut = words.findIndex((w, i) => i > 0 && /^[A-ZÄÖÜ&!+-]{2,}$/.test(w) && !['LT', 'GLC', 'GLE', 'CDI'].includes(w));
+if (cut < 0) cut = words.length;
+const modell = words.slice(0, cut).join(' ');
+
+document.title = `${car.marke} ${modell} – DA Das Autohaus Nordhorn`;
+$('marke').textContent = car.marke;
+$('modell').textContent = modell;
+$('zusatz').textContent = words.slice(cut).join(' · ');
+$('preis').textContent = car.preis;
+$('mwst').textContent = /19/.test(car.mwst) ? 'inkl. 19 % MwSt.' : 'MwSt. nicht ausweisbar';
+$('facts').innerHTML = ['Erstzulassung', 'Kilometerstand', 'Leistung', 'Treibstoffart', 'Getriebe', 'Fahrzeugzustand']
+  .filter((k) => data[k]).map((k) => `<li><span>${k}</span><strong>${nice(k, data[k])}</strong></li>`).join('');
+$('daten').innerHTML = car.daten.map(([k, v]) => `<div><dt>${k}</dt><dd>${nice(k, v)}</dd></div>`).join('');
+$('ausstattung').innerHTML = [...new Set(car.ausstattung)].map((a) => `<li>${a}</li>`).join('');
+$('beschreibung').textContent = car.beschreibung.replace(/\s-\s/g, '\n– ');
+$('wa').href = 'https://wa.me/4917655222016?text=' + encodeURIComponent(`Hallo, ich interessiere mich für den ${car.marke} ${modell} für ${car.preis}.`);
+
+const big = $('bild');
+const pick = (i) => {
+  big.src = car.bilder[i]; big.alt = `${car.marke} ${modell}, Bild ${i + 1} von ${car.bilder.length}`;
+  $('thumbs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', i === j));
+};
+$('thumbs').innerHTML = car.bilder.map((b, i) => `<button type="button" aria-label="Bild ${i + 1} zeigen"><img src="${b}" alt="" loading="lazy"></button>`).join('');
+$('thumbs').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => pick(i)));
+pick(0);
+document.querySelector('[data-year]').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Grotesk;src:url(assets/fonts/space-grotesk-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Mono;src:url(assets/fonts/jetbrains-mono-400.woff2) format("woff2");font-display:swap}
+:root{--papier:#eeece6;--tinte:#111;--signal:#ff4d00;--linie:#11111122}
+*{box-sizing:border-box;margin:0}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto}
+body{background:var(--papier);color:var(--tinte);font:500 19px/1.55 Grotesk,system-ui,sans-serif;overflow-x:hidden;
+  background-image:linear-gradient(var(--linie) 1px,transparent 1px),linear-gradient(90deg,var(--linie) 1px,transparent 1px);background-size:48px 48px}
+a{color:inherit}
+.mono{font:13px/1.4 Mono,monospace;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--tinte);color:#fff;padding:8px}
+.naht{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.naht path{fill:none;stroke:var(--signal);stroke-width:3;vector-effect:non-scaling-stroke;stroke-dasharray:10 8}
+main,.foot{position:relative;z-index:1}.naht{z-index:5}
+.nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;background:var(--papier);border-bottom:2px solid var(--tinte)}
+.logo{font:700 24px Grotesk;text-decoration:none;letter-spacing:-.02em}.logo sup{font:11px Mono;color:var(--signal);margin-left:6px;letter-spacing:.1em}
+.nav nav{display:flex;gap:28px}.nav nav a{font:13px Mono;text-transform:uppercase;text-decoration:none}.nav nav a:hover{color:var(--signal)}
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4vw;padding:120px 4vw 60px}
+h1{font:700 clamp(56px,8vw,140px)/.92 Grotesk;letter-spacing:-.05em;margin:18px 0 26px}
+.lead{max-width:36ch;font-size:22px}
+.stich{display:inline-block;margin-top:34px;padding:18px 34px;font:700 18px Grotesk;text-decoration:none;background:var(--tinte);color:var(--papier);outline:2px dashed var(--tinte);outline-offset:6px;transition:outline-offset .25s,background .25s}
+.stich:hover,.stich:focus-visible{outline-offset:2px;background:var(--signal);outline-color:var(--signal)}
+.rad-wrap{position:relative}
+.rad{width:100%;max-width:560px;display:block;margin:auto}
+.reifen{fill:none;stroke:var(--tinte);stroke-width:18}.felge{fill:none;stroke:var(--tinte);stroke-width:3}.nabe{fill:var(--signal)}
+.speichen line{stroke:var(--tinte);stroke-width:1.4}
+.masz{position:absolute;background:var(--papier);padding:4px 8px;border:1px solid var(--tinte)}.m1{top:4%;right:0}.m2{bottom:6%;left:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--tinte);border-bottom:2px solid var(--tinte);background:var(--papier)}
+.karte{padding:12vh 4vw}.karte+.karte{border-left:2px solid var(--tinte)}
+.karte h2{font:700 clamp(40px,4.6vw,72px)/1 Grotesk;letter-spacing:-.04em;margin:16px 0 22px}
+.spec{list-style:none;padding:0;margin-top:40px;font:14px Mono}
+.spec li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid var(--tinte)}
+.spec li span:first-child{color:var(--signal)}
+.werkstatt{padding:16vh 0 16vh;background:var(--tinte);color:var(--papier);overflow:hidden}
+.werkstatt>.mono{padding:0 4vw}
+.laufband{display:flex;white-space:nowrap;font:700 clamp(60px,10vw,170px)/1.1 Grotesk;letter-spacing:-.04em;margin:30px 0 70px}
+.laufband span{padding-right:.2em}
+.ablauf{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 4vw}
+.ablauf div{border:1px dashed #eeece688;padding:30px}.ablauf b{font:40px Mono;color:var(--signal)}
+.kontakt{padding:18vh 4vw}
+.kontakt h2{font:700 clamp(56px,8vw,140px)/.92 Grotesk;letter-spacing:-.05em;margin-bottom:24px}
+.todo-hinweis{margin-top:30px;color:var(--signal)}
+.foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding:24px 4vw;border-top:2px solid var(--tinte);background:var(--papier)}
+@media (max-width:800px){.hero,.duo{grid-template-columns:1fr}.karte+.karte{border-left:0;border-top:2px solid var(--tinte)}.ablauf{grid-template-columns:1fr}.nav nav{gap:12px}}
+
+@media (max-width:480px){.nav .logo sup{display:none}.nav nav{gap:10px}}
+html,body{overflow-x:clip}
